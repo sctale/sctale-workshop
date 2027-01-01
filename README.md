@@ -40,7 +40,7 @@
 2. 运行 `bash deploy.sh <tag>`（例如 `bash deploy.sh v2027.02.01`；不传 tag 时按日期自动生成唯一 tag）：
    - `python build_xhtml.py` 生成并校验 `index.xhtml`
    - 提交并推送 `main`，创建并推送不可变快照 tag
-   - 调用 jsDelivr purge 清理 `@main` 缓存（入口与变更站点文件）
+   - 逐项调用 jsDelivr purge 清理 `@main` 缓存（入口 `index.xhtml`、`site-data.js`、`app.js`、`styles.css` 与本次变更站点文件）
 3. 验收：运行 `python C:\Users\HAOHAO\.agents\skills\sctale-workshop-publish\scripts\verify.py`；应为
    `VERIFY_OK`：固定入口在 4 个 jsDelivr 节点均为 200 + `application/xhtml+xml`，
    线上 `site-data.js` / `index.xhtml` 与本地一致，全部站点文件 200。

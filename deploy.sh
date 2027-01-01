@@ -55,6 +55,7 @@ else
 fi
 
 # 5) 清理 jsDelivr @main 缓存（固定入口立即生效）
+# 只逐项 purge 入口与变更站点文件；整包 /@main/ purge 很容易被 jsDelivr 限流（throttled=true）
 PURGED=$'\n'
 purge_file() {
   local rel="$1"
@@ -62,14 +63,13 @@ purge_file() {
   PURGED="${PURGED}${rel}"$'\n'
   local url="https://purge.jsdelivr.net/gh/sctale/sctale-workshop@main/${rel}"
   local body
-  if body="$(curl -fsS -m 25 "$url" 2>/dev/null)" && printf '%s' "$body" | grep -q '"status": *"finished"'; then
+  if body="$(curl -fsS -m 25 "$url" 2>/dev/null)" && printf '%s' "$body" | grep -q '"throttled": *false'; then
     echo "purged: /gh/sctale/sctale-workshop@main/${rel}"
   else
-    echo "purge 未确认（稍后可重试）: $url" >&2
+    echo "purge 未确认（可能被限流，稍后对单文件重试）: $url" >&2
   fi
 }
 
-purge_file ""
 purge_file "index.xhtml"
 purge_file "site-data.js"
 purge_file "app.js"
