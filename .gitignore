@@ -1,0 +1,5 @@
+# 本地构建产物 / Qoder 站点元数据 / 备份，不入库
+dist/
+.SCTale *.qoder.site
+site-data.js.bak-*
+*.tmp
