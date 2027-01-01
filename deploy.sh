@@ -96,4 +96,4 @@ echo "备用:   https://gcore.jsdelivr.net/gh/sctale/sctale-workshop@main/index.
 echo "备用:   https://testingcf.jsdelivr.net/gh/sctale/sctale-workshop@main/index.xhtml"
 echo "海外备份（固定）: https://sctale.github.io/sctale-workshop/"
 echo "快照归档: https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@${TAG}/index.xhtml"
-echo "若浏览器仍显示旧版，请强制刷新（Ctrl+F5）；验收: python scripts/verify.py"
+echo '若浏览器仍显示旧版，请强制刷新（Ctrl+F5）；验收: python "C:/Users/HAOHAO/.agents/skills/sctale-workshop-publish/scripts/verify.py"'
