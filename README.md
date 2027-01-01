@@ -2,39 +2,47 @@
 
 静态作品展示/下载页（纯 HTML/CSS/JS，无构建工具）。内容唯一来源是 `site-data.js`，`index.html` / `styles.css` / `app.js` 为模板。
 
-## 线上地址（2027-01-01 起，不再依赖 Qoder 站点）
+## 线上地址（固定网址，2027-01-01 起）
 
-- **主入口（jsDelivr，国内可访问）**：
-  `https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@v2027.01.01-2/index.xhtml`
-- 备用 jsDelivr 节点（同一份内容）：
-  - `https://fastly.jsdelivr.net/gh/sctale/sctale-workshop@v2027.01.01-2/index.xhtml`
-  - `https://gcore.jsdelivr.net/gh/sctale/sctale-workshop@v2027.01.01-2/index.xhtml`
-  - `https://testingcf.jsdelivr.net/gh/sctale/sctale-workshop@v2027.01.01-2/index.xhtml`
-- GitHub Pages（海外 / 备份，使用 `index.html`）：
+- **固定主入口（jsDelivr `@main`，国内可访问）：**
+  `https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@main/index.xhtml`
+- 固定备用 jsDelivr 节点（同一份内容、同一路径）：
+  - `https://fastly.jsdelivr.net/gh/sctale/sctale-workshop@main/index.xhtml`
+  - `https://gcore.jsdelivr.net/gh/sctale/sctale-workshop@main/index.xhtml`
+  - `https://testingcf.jsdelivr.net/gh/sctale/sctale-workshop@main/index.xhtml`
+- 固定海外备份（GitHub Pages，使用 `index.html`）：
   `https://sctale.github.io/sctale-workshop/`
+- 版本快照（可选，不可变归档）：每次发布创建的 tag 可通过
+  `https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@<tag>/index.xhtml` 访问；
+  tag 只用于回滚/归档，**不是日常入口**。
 
-> 为什么入口是 `.xhtml`：jsDelivr 对 `.html` 强制 `text/plain`（只显示源码），而 `.xhtml`
-> 按 `application/xhtml+xml` 正常渲染；页面里的相对资源（CSS / JS / 图片）都走同一个 jsDelivr CDN，
-> 国内访问稳定。`index.xhtml` 由 `build_xhtml.py` 从 `index.html` 自动生成，不要手改。
+> 为什么入口是 `.xhtml`：jsDelivr 对 `.html` 强制 `text/plain`（只显示源码），`.xhtml`
+> 返回 `application/xhtml+xml` 正常渲染；页面里的相对资源（CSS / JS / 图片）都走同一个 jsDelivr CDN。
+> `index.xhtml` 由 `build_xhtml.py` 从 `index.html` 自动生成，不要手改。
+>
+> 更新机制：`deploy.sh` 推送 `main` 后会清理 jsDelivr `@main` 缓存，固定网址随最新 `main` 更新。
+> jsDelivr 响应带浏览器缓存（`max-age=604800`），若刚发布后仍看到旧版，按 `Ctrl+F5` 强制刷新即可。
 
 ## 目录
 
 - `site-data.js` — 作品数据（版本、下载直链、更新要点、镜像节点）
-- `index.html` — 原 HTML 入口（GitHub Pages / 本地预览用）
+- `index.html` — 主 HTML 入口（GitHub Pages / 本地预览用）
 - `index.xhtml` — 由 `index.html` 生成的 XHTML 入口（jsDelivr 线上用，随提交入库）
 - `assets/` — 图标、封面、截图
 - `dist/` — 本地构建产物（不入库，用于本地预览）
 - `specs/` — 站点改动 SPEC
 - `build_xhtml.py` — 生成并校验 `index.xhtml`
-- `deploy.sh` — 一键发布（生成 xhtml → 提交 → 推送 → 打 tag）
+- `deploy.sh` — 一键发布（生成 xhtml → 提交 → 推送 main → 推 tag → purge `@main`）
 
 ## 发版流程
 
 1. 修改 `site-data.js` 对应作品的 `release` 段（版本、日期、`release.at`、大小、下载直链、`notes`）。
-2. 运行 `bash deploy.sh <tag>`（例如 `bash deploy.sh v2027.02.01`）：
+2. 运行 `bash deploy.sh <tag>`（例如 `bash deploy.sh v2027.02.01`；不传 tag 时按日期自动生成唯一 tag）：
    - `python build_xhtml.py` 生成并校验 `index.xhtml`
-   - 提交并推送 `main` 与 tag（jsDelivr 按 tag 永久缓存，新 tag 立即刷新；`@main` 有缓存延迟，不要用于线上链接）
-3. 验收：`index.xhtml` 应为 200 且 `Content-Type: application/xhtml+xml`，`site-data.js` 内含目标版本号，
-   四个 jsDelivr 节点都可用。
+   - 提交并推送 `main`，创建并推送不可变快照 tag
+   - 调用 jsDelivr purge 清理 `@main` 缓存（入口与变更站点文件）
+3. 验收：运行 `python C:\Users\HAOHAO\.agents\skills\sctale-workshop-publish\scripts\verify.py`；应为
+   `VERIFY_OK`：固定入口在 4 个 jsDelivr 节点均为 200 + `application/xhtml+xml`，
+   线上 `site-data.js` / `index.xhtml` 与本地一致，全部站点文件 200。
 
 国内下载 APK 走 `site-data.js` 顶层 `mirrors`（gh-proxy.com 推荐、ghproxy.net 备用），两条都要保留；APK 本体只放 GitHub Releases，不上传站点。
