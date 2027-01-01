@@ -223,7 +223,7 @@
       '<h3 class="detail-subhead">v' + esc(project.release.version) + " 更新</h3><ul class=\"detail-notes\">" + notes + "</ul>" +
       '<div class="detail-actions">' +
       '<button class="btn btn-primary btn--sm" type="button" data-download="' + esc(project.id) + '" aria-label="选择通道下载 ' + esc(project.name) + ' ' + esc(project.latin) + ' 安装包">下载 APK</button>' +
-      '<a class="btn btn-ghost btn--sm" href="' + esc(project.release.download) + '" download rel="noopener" aria-label="从 GitHub 原链下载 ' + esc(project.name) + ' 安装包">GitHub 原链</a>' +
+      '<a class="btn btn-ghost btn--sm" href="' + esc(project.release.download) + '" download="download" rel="noopener" aria-label="从 GitHub 原链下载 ' + esc(project.name) + ' 安装包">GitHub 原链</a>' +
       '<a class="btn btn-ghost btn--sm" href="' + esc(project.release.page) + '" target="_blank" rel="noopener" aria-label="打开 ' + esc(project.name) + ' 的 Releases 页面">Releases 页 ↗</a>' +
       '<a class="link-quiet" href="' + esc(project.repo) + '" target="_blank" rel="noopener" aria-label="打开 ' + esc(project.name) + ' 源码仓库">源码仓库</a>' +
       "</div>";
@@ -275,7 +275,7 @@
     var rows = mirrors.map(function (m) {
       return (
         '<li><a class="download-option' + (m.recommended ? " download-option--primary" : "") + '"' +
-        ' href="' + esc(m.prefix + project.release.download) + '" download rel="noopener"' +
+        ' href="' + esc(m.prefix + project.release.download) + '" download="download" rel="noopener"' +
         ' aria-label="通过 ' + esc(m.label) + ' 下载 ' + esc(project.name) + ' 安装包">' +
         '<span class="dl-main"><span class="dl-label">' + esc(m.label) +
         (m.recommended ? '<em class="dl-badge">推荐</em>' : "") + "</span>" +
@@ -286,7 +286,7 @@
 
     rows +=
       '<li><a class="download-option download-option--ghost" href="' + esc(project.release.download) + '"' +
-      ' download rel="noopener" aria-label="从 GitHub 原链下载 ' + esc(project.name) + ' 安装包">' +
+      ' download="download" rel="noopener" aria-label="从 GitHub 原链下载 ' + esc(project.name) + ' 安装包">' +
       '<span class="dl-main"><span class="dl-label">GitHub 原链</span>' +
       '<span class="dl-host">github.com · 需要网络可达</span></span>' +
       '<span class="dl-arrow" aria-hidden="true">↓</span></a></li>';

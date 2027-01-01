@@ -5,11 +5,11 @@
 ## 线上地址（2027-01-01 起，不再依赖 Qoder 站点）
 
 - **主入口（jsDelivr，国内可访问）**：
-  `https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@v2027.01.01-1/index.xhtml`
+  `https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@v2027.01.01-2/index.xhtml`
 - 备用 jsDelivr 节点（同一份内容）：
-  - `https://fastly.jsdelivr.net/gh/sctale/sctale-workshop@v2027.01.01-1/index.xhtml`
-  - `https://gcore.jsdelivr.net/gh/sctale/sctale-workshop@v2027.01.01-1/index.xhtml`
-  - `https://testingcf.jsdelivr.net/gh/sctale/sctale-workshop@v2027.01.01-1/index.xhtml`
+  - `https://fastly.jsdelivr.net/gh/sctale/sctale-workshop@v2027.01.01-2/index.xhtml`
+  - `https://gcore.jsdelivr.net/gh/sctale/sctale-workshop@v2027.01.01-2/index.xhtml`
+  - `https://testingcf.jsdelivr.net/gh/sctale/sctale-workshop@v2027.01.01-2/index.xhtml`
 - GitHub Pages（海外 / 备份，使用 `index.html`）：
   `https://sctale.github.io/sctale-workshop/`
 
