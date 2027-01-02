@@ -434,5 +434,41 @@ window.SCTALE_WORKSHOP = {
       },
       repo: "https://github.com/sctale/tapdesk-client",
     },
+    // OpenCode Mobile（2027-01-02 新增）
+    {
+      id: "opencode-mobile",
+      category: "tool",
+      name: "OpenCode Mobile",
+      latin: "社区分支",
+      tint: "#7C8B99",
+      icon: "assets/icons/opencode-mobile.png",
+      cover: "",
+      tagline: "OpenCode 的安卓社区分支：离线听写换 tinyasr 内置模型。",
+      description:
+        "OpenCode 的手机客户端社区分支（fork 自 anomalyco/opencode-mobile dev 4477817b，MIT）：手机连电脑上的 OpenCode，随时看进度、回消息、批准请求。0.9.24 起 Android 本地按住说话改用内置 tinyasr 离线引擎（Apache-2.0，INT4 Zipformer），自带简繁中文与英/俄/乌模型，不再依赖系统语音服务或 Google 语音；其它语言回退系统识别。实时上屏，松手后全上下文二遍精校。APK 为独立 release 签名（R8 优化构建），与官方商店版不同，已装官方版需先卸载。iOS 端未改动；连接电脑端慢的优化方案已写在仓库 specs 里，尚未实施。",
+      highlights: [
+        "Android 本地听写改用 tinyasr 离线引擎：内置简繁中文 + 英/俄/乌模型，不依赖系统 SpeechRecognizer 与 Google 语音",
+        "按住说话实时上屏，松手后全上下文二遍精校（tinypar，超时 30 秒）；模型进程内复用，首次听写解压到应用私有目录",
+        "支持 arm64-v8a / armeabi-v7a / x86_64，arm64 与 x86_64 库 16 KB 页对齐；R8 release 构建，Android 13+",
+        "社区分支基于上游 dev 4477817b（MIT）；签名独立于官方版，iOS 未改动，连接慢优化方案待实施",
+      ],
+      shots: [],
+      release: {
+        version: "0.9.24",
+        date: "2027-01-02",
+        at: "2027-01-02T04:53:17Z",
+        size: "144.2 MB",
+        platform: "Android",
+        download:
+          "https://github.com/sctale/opencode-mobile/releases/download/v0.9.24/opencode-mobile-v0.9.24.apk",
+        page: "https://github.com/sctale/opencode-mobile/releases/tag/v0.9.24",
+        notes: [
+          "Android 本地听写从系统 SpeechRecognizer 换成内置 tinyasr 离线引擎，自带简繁中文与英文/俄文/乌克兰文模型；其它语言回退系统识别。",
+          "实时上屏 + 松手后全上下文二遍精校（本地识别超时放宽到 30 秒）；native 库覆盖 arm64-v8a / armeabi-v7a / x86_64，模型进程内复用。",
+          "release 构建（R8，versionCode 90024），独立签名与官方版不同，已装官方版需先卸载；模拟器冒烟启动正常，iOS 与连接慢优化未动。",
+        ],
+      },
+      repo: "https://github.com/sctale/opencode-mobile",
+    },
   ],
 };
