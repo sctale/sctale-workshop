@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""从 index.html 生成 index.xhtml（XHTML 版）。
+"""从 index.html 生成 index.xhtml 与 live.xhtml（XHTML 版）。
 
 为什么需要：jsDelivr 对 .html 强制 text/plain（浏览器只显示源码），
 而 .xhtml 按 application/xhtml+xml 正常渲染；把站点放到 jsDelivr 上，
@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "index.html")
-OUT = os.path.join(ROOT, "index.xhtml")
+OUTS = [os.path.join(ROOT, "index.xhtml"), os.path.join(ROOT, "live.xhtml")]
 
 
 def main():
@@ -29,8 +29,9 @@ def main():
     out = '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n' + body
     # XML 合法性校验（任何未闭合标签/裸 & 都会在这里报错）
     ET.fromstring(out.encode("utf-8"))
-    io.open(OUT, "w", encoding="utf-8", newline="\n").write(out)
-    print("wrote", OUT, len(out.encode("utf-8")), "bytes, XML well-formed")
+    for out_path in OUTS:
+        io.open(out_path, "w", encoding="utf-8", newline="\n").write(out)
+        print("wrote", out_path, len(out.encode("utf-8")), "bytes, XML well-formed")
 
 
 if __name__ == "__main__":

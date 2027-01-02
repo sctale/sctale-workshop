@@ -24,7 +24,7 @@ fi
 
 BEFORE="$(git rev-parse HEAD)"
 
-# 1) 生成并校验 index.xhtml（jsDelivr 只有 .xhtml 才按网页渲染）
+# 1) 生成并校验 index.xhtml / live.xhtml（jsDelivr 只有 .xhtml 才按网页渲染）
 python build_xhtml.py
 
 # 2) 校验 site-data.js 可解析并打印当前版本
@@ -70,6 +70,7 @@ purge_file() {
   fi
 }
 
+purge_file "live.xhtml"
 purge_file "index.xhtml"
 purge_file "site-data.js"
 purge_file "app.js"
@@ -88,12 +89,12 @@ fi
 
 # 6) 等待固定入口可用并打印链接
 sleep 2
-FIXED_URL="https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@main/index.xhtml"
+FIXED_URL="https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@main/live.xhtml"
 echo "固定入口检查: $(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$FIXED_URL" || true)"
-echo "固定入口: https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@main/index.xhtml"
-echo "备用:   https://fastly.jsdelivr.net/gh/sctale/sctale-workshop@main/index.xhtml"
-echo "备用:   https://gcore.jsdelivr.net/gh/sctale/sctale-workshop@main/index.xhtml"
-echo "备用:   https://testingcf.jsdelivr.net/gh/sctale/sctale-workshop@main/index.xhtml"
+echo "固定入口: https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@main/live.xhtml"
+echo "备用:   https://fastly.jsdelivr.net/gh/sctale/sctale-workshop@main/live.xhtml"
+echo "备用:   https://testingcf.jsdelivr.net/gh/sctale/sctale-workshop@main/live.xhtml"
 echo "海外备份（固定）: https://sctale.github.io/sctale-workshop/"
-echo "快照归档: https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@${TAG}/index.xhtml"
+echo "快照归档: https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@${TAG}/live.xhtml"
+echo "兼容旧名: https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@main/index.xhtml（部分节点可能滞后，不再推荐）"
 echo '若浏览器仍显示旧版，请强制刷新（Ctrl+F5）；验收: python "C:/Users/HAOHAO/.agents/skills/sctale-workshop-publish/scripts/verify.py"'
