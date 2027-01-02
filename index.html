@@ -12,7 +12,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/covers/puffport.jpg" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var v = String(Date.now());
+      window.__SCTALE_VERSION__ = v;
+      var link = document.createElementNS("http://www.w3.org/1999/xhtml", "link");
+      link.setAttribute("rel", "stylesheet");
+      link.setAttribute("href", "styles.css?v=" + v);
+      document.head.appendChild(link);
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -195,7 +204,22 @@
     </div>
   </noscript>
 
-  <script src="site-data.js"></script>
-  <script src="app.js"></script>
+  <script>
+    (function () {
+      var v = window.__SCTALE_VERSION__ || String(Date.now());
+      function loadScript(src, next) {
+        var s = document.createElementNS("http://www.w3.org/1999/xhtml", "script");
+        s.setAttribute("src", src + "?v=" + v);
+        if (next) {
+          s.addEventListener("load", next);
+          s.addEventListener("error", next);
+        }
+        document.body.appendChild(s);
+      }
+      loadScript("site-data.js", function () {
+        loadScript("app.js");
+      });
+    })();
+  </script>
 </body>
 </html>

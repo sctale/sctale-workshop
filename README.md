@@ -20,8 +20,10 @@
 > 返回 `application/xhtml+xml` 正常渲染；页面里的相对资源（CSS / JS / 图片）都走同一个 jsDelivr CDN。
 > `index.xhtml` 由 `build_xhtml.py` 从 `index.html` 自动生成，不要手改。
 >
-> 更新机制：`deploy.sh` 推送 `main` 后会清理 jsDelivr `@main` 缓存，固定网址随最新 `main` 更新。
-> jsDelivr 响应带浏览器缓存（`max-age=604800`），若刚发布后仍看到旧版，按 `Ctrl+F5` 强制刷新即可。
+> 更新机制：`deploy.sh` 推送 `main` 后会逐项清理 jsDelivr `@main` 缓存。入口 `index.html` 是固定“壳”，
+> 每次访问时由内联脚本用当前时间戳 `?v=<Date.now()>` 动态加载 `styles.css`、`site-data.js`、`app.js`，
+> 因此即使入口 HTML 被浏览器缓存 7 天，页面内容仍会随最新发布更新。
+> 已经缓存旧版入口的浏览器首次需按 `Ctrl+F5` 强制刷新（或打开带一次性查询参数的固定入口地址）以获取新壳。
 
 ## 目录
 
