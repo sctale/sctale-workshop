@@ -13,11 +13,11 @@
 
 ## 改动清单
 
-- [ ] `site-data.js` 的 `opencode-mobile` 条目：`release` 更新为上述事实（`version` / `date` / `at` / `size` / `download` / `page` / `notes` 3 条），`description` 与 `highlights` 补上 0.9.25 会话历史自动补页说明（作品数不变，`index.html` 手写文案无需改）。
-- [ ] 本 SPEC；`python build_xhtml.py` 生成并校验 `live.xhtml` / `index.xhtml`。
-- [ ] `bash deploy.sh v2027.01.02-11` 提交、推送 main 与快照 tag、部署 Cloudflare Pages、逐项 purge jsDelivr。
+- [x] `site-data.js` 的 `opencode-mobile` 条目：`release` 更新为上述事实（`version` / `date` / `at` / `size` / `download` / `page` / `notes` 3 条），`description` 与 `highlights` 补上 0.9.25 会话历史自动补页说明（作品数不变，`index.html` 手写文案无需改）。
+- [x] 本 SPEC；`python build_xhtml.py` 生成并校验 `live.xhtml` / `index.xhtml`。
+- [x] `bash deploy.sh v2027.01.02-11` 提交（`0ca67f8`）、推送 main、部署 Cloudflare Pages；发布时站点技能已切换为 Cloudflare Pages 单一入口（不再使用 jsDelivr），仅保留当时的快照 tag `v2027.01.02-11`。
 
 ## 验收
 
-- [ ] 线上（Cloudflare 主入口与 jsDelivr `@main`）`site-data.js` 含 `opencode-mobile` `0.9.25`、大小 `144.2 MB`、下载直链与页面链接为 v0.9.25。
-- [ ] `verify.py` 输出 `VERIFY_OK`；快照 `v2027.01.02-11` 可访问。
+- [x] Cloudflare 主入口 `https://sctale-workshop.pages.dev/` 的 `site-data.js` 含 `opencode-mobile` `0.9.25`、大小 `144.2 MB`、下载直链与页面链接为 v0.9.25。
+- [x] 技能切换后运行新 `verify.py` 输出 `VERIFY_OK`：Cloudflare 主入口 200 `text/html` 11222 B 动态壳；`site-data.js` 200 29569 B 与本地一致；新版本列表含 `opencode-mobile=0.9.25`；站点文件 42/42 在 Cloudflare 上 200。
