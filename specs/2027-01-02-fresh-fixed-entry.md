@@ -19,7 +19,8 @@
 - [x] `verify.py` 增加动态壳标记校验，固定入口继续校验与本地 `live.xhtml` 字节一致
 - [x] `README.md` 与 `sctale-workshop-publish/SKILL.md` 更新固定入口机制说明
 - [x] 提交并发布新 tag（`v2027.01.02`，提交 `51edb0e`），逐项 purge 并运行 `verify.py`
-- [ ] 真实 CDN/浏览器复验固定主入口
+- [x] 启用永久固定主入口 `live.xhtml` 并发布快照 tag `v2027.01.02-4`（提交 `e9ddc7a`）；`index.xhtml` 仅保留兼容旧入口；逐项 purge 后 `verify.py` 输出 `VERIFY_OK`
+- [x] 真实浏览器复验固定主入口 `@main/live.xhtml`：动态壳加载 CSS/data/app（带时间戳参数）、16 张卡片、tapledger 0.12.11、详情与下载弹窗可用、0 console error
 - 发现 `gcore.jsdelivr.net` 对 `@main/index.xhtml` 未随 purge 更新（仍返回旧入口 10260B），已从推荐备用节点与 `verify.py` 必检列表移除；保留 `cdn` / `fastly` / `testingcf` 三个已验证节点。
 
 ## 验收
