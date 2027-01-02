@@ -89,17 +89,17 @@ window.SCTALE_WORKSHOP = {
         "assets/shots/puffport-3.jpg"
       ],
       "release": {
-        "version": "0.9.5",
-        "date": "2026-12-16",
-        "at": "2026-12-15T23:13:17Z",
+        "version": "0.9.6",
+        "date": "2027-01-02",
+        "at": "2027-01-02T14:24:33Z",
         "size": "26.9 MB",
         "platform": "Android",
-        "download": "https://github.com/sctale/Puffport/releases/download/v0.9.5/Puffport-v0.9.5.apk",
-        "page": "https://github.com/sctale/Puffport/releases/tag/v0.9.5",
+        "download": "https://github.com/sctale/Puffport/releases/download/v0.9.6/Puffport-v0.9.6.apk",
+        "page": "https://github.com/sctale/Puffport/releases/tag/v0.9.6",
         "notes": [
-          "前方 30° 扇形（±15° / 12 m / 有视线）自动锁定最近机器人；扇形外保持手动，按住开火拖动仍可手动瞄准。",
-          "装备改造可用：模块与工具按钮接线，点击写回当前配装并刷新统计与出发数据。",
-          "人物偶尔走不动修复：满包/暂停保留仍按住的摇杆，关闭面板后继续走；期间抬指清空。"
+          "榴弹发射器按有效射程引爆（14 m，装瞄具后 19.6 m）；精英掉落接入 elite_ammo_mult，盾牌转向与射手/飞行器数值迁入 tuning.json，extract_hold 兜底统一 2.0。",
+          "full_haul 徽章按带回总格数 ≥ 8 判定（“满载 8 格”）；准备页配装改动写入存档并在重载后保留；改装与工具弹层接入模态栈，系统返回先关弹层并停留准备页。",
+          "“护盾泡”统一更名并修正结果页提示；HUD 按状态签名按需重绘，小地图静态层缓存，试射“返回准备”改为真实 Button；全量 21 项门禁通过。"
         ]
       },
       "repo": "https://github.com/sctale/Puffport"
