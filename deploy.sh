@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 发布 sctale-workshop 到 GitHub（固定 jsDelivr @main 入口 + 自动 purge；tag 作为不可变快照）
+# 发布 sctale-workshop 到 Cloudflare Pages（主入口）+ GitHub/jsDelivr（备用与快照；tag 作为不可变快照）
 # 用法：bash deploy.sh [tag]   例：bash deploy.sh v2027.02.01
 set -euo pipefail
 
@@ -54,7 +54,41 @@ else
   echo "警告: tag $TAG 推送失败，请手动检查；固定 @main 入口仍会继续刷新" >&2
 fi
 
-# 5) 清理 jsDelivr @main 缓存（固定入口立即生效）
+# 5) 发布到 Cloudflare Pages（固定主入口，无 purge/限流；凭据只从仓库外 ../ai_key.env 读取，不打印）
+CF_ENV_FILE="${CF_ENV_FILE:-../ai_key.env}"
+CF_STAGE_DIR="$(pwd -W)/.cf-deploy-stage"
+if [ -f "$CF_ENV_FILE" ] && command -v npx >/dev/null 2>&1; then
+  CF_PAGES_KEY="$(grep -E '^[[:space:]]*Cloudflare_Pages_KEY[[:space:]]*=' "$CF_ENV_FILE" | tail -n 1 | sed -E 's/^[^=]*=[[:space:]]*//; s/\r$//; s/^"//; s/"$//; s/^'\''//; s/'\''$//')"
+  CF_PAGES_ID="$(grep -E '^[[:space:]]*Cloudflare_PagesID[[:space:]]*=' "$CF_ENV_FILE" | tail -n 1 | sed -E 's/^[^=]*=[[:space:]]*//; s/\r$//; s/^"//; s/"$//; s/^'\''//; s/'\''$//')"
+  if [ -n "$CF_PAGES_KEY" ] && [ -n "$CF_PAGES_ID" ]; then
+    trap 'rm -rf "$CF_STAGE_DIR"' EXIT
+    rm -rf "$CF_STAGE_DIR"
+    mkdir -p "$CF_STAGE_DIR"
+    while IFS= read -r f; do
+      [ -n "$f" ] || continue
+      case "$f" in
+        specs/*|README*|deploy.sh|build_xhtml.py|site-data.js.bak*|.git*|dist/*) continue ;;
+      esac
+      mkdir -p "$CF_STAGE_DIR/$(dirname "$f")"
+      cp "$f" "$CF_STAGE_DIR/$f"
+    done < <(git ls-files)
+    echo "Cloudflare Pages 发布 -> sctale-workshop ..."
+    if CLOUDFLARE_API_TOKEN="$CF_PAGES_KEY" CLOUDFLARE_ACCOUNT_ID="$CF_PAGES_ID" CI=true \
+       npx --yes wrangler@latest pages deploy "$CF_STAGE_DIR" --project-name sctale-workshop --branch main --commit-dirty=true; then
+      echo "Cloudflare Pages 已发布"
+    else
+      echo "警告: Cloudflare Pages 发布失败；jsDelivr/GitHub Pages 仍会更新" >&2
+    fi
+    rm -rf "$CF_STAGE_DIR"
+    unset CF_PAGES_KEY CF_PAGES_ID
+  else
+    echo "警告: $CF_ENV_FILE 缺少 Cloudflare Pages 凭据，跳过 Cloudflare Pages 发布" >&2
+  fi
+else
+  echo "警告: 未找到 $CF_ENV_FILE 或 npx，跳过 Cloudflare Pages 发布" >&2
+fi
+
+# 6) 清理 jsDelivr @main 缓存（备用入口立即生效）
 # 只逐项 purge 入口与变更站点文件；整包 /@main/ purge 很容易被 jsDelivr 限流（throttled=true）
 PURGED=$'\n'
 purge_file() {
@@ -87,13 +121,15 @@ if [ "$BEFORE" != "$AFTER" ]; then
   done < <(git diff --name-only "$BEFORE" "$AFTER")
 fi
 
-# 6) 等待固定入口可用并打印链接
+# 7) 等待固定入口可用并打印链接
 sleep 2
+PRIMARY_URL="https://sctale-workshop.pages.dev/"
 FIXED_URL="https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@main/live.xhtml"
-echo "固定入口检查: $(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$FIXED_URL" || true)"
-echo "固定入口: https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@main/live.xhtml"
-echo "备用:   https://fastly.jsdelivr.net/gh/sctale/sctale-workshop@main/live.xhtml"
-echo "备用:   https://testingcf.jsdelivr.net/gh/sctale/sctale-workshop@main/live.xhtml"
+echo "Cloudflare 主入口检查: $(curl -s -o /dev/null -w '%{http_code} %{content_type}' "${PRIMARY_URL}?deploy=$(date +%s)" || true)"
+echo "主入口（固定）: https://sctale-workshop.pages.dev/"
+echo "JS 固定入口: $FIXED_URL"
+echo "JS 备用:   https://fastly.jsdelivr.net/gh/sctale/sctale-workshop@main/live.xhtml"
+echo "JS 备用:   https://testingcf.jsdelivr.net/gh/sctale/sctale-workshop@main/live.xhtml"
 echo "海外备份（固定）: https://sctale.github.io/sctale-workshop/"
 echo "快照归档: https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@${TAG}/live.xhtml"
 echo "兼容旧名: https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@main/index.xhtml（部分节点可能滞后，不再推荐）"
