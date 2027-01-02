@@ -73,8 +73,8 @@ if [ -f "$CF_ENV_FILE" ] && command -v npx >/dev/null 2>&1; then
       cp "$f" "$CF_STAGE_DIR/$f"
     done < <(git ls-files)
     echo "Cloudflare Pages 发布 -> sctale-workshop ..."
-    if CLOUDFLARE_API_TOKEN="$CF_PAGES_KEY" CLOUDFLARE_ACCOUNT_ID="$CF_PAGES_ID" CI=true \
-       npx --yes wrangler@latest pages deploy "$CF_STAGE_DIR" --project-name sctale-workshop --branch main --commit-dirty=true; then
+    if (cd "$CF_STAGE_DIR" && CLOUDFLARE_API_TOKEN="$CF_PAGES_KEY" CLOUDFLARE_ACCOUNT_ID="$CF_PAGES_ID" CI=true \
+       npx --yes wrangler@latest pages deploy . --project-name sctale-workshop --branch main --commit-dirty=true); then
       echo "Cloudflare Pages 已发布"
     else
       echo "警告: Cloudflare Pages 发布失败；jsDelivr/GitHub Pages 仍会更新" >&2

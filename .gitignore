@@ -3,3 +3,4 @@ dist/
 .SCTale *.qoder.site
 site-data.js.bak-*
 *.tmp
+.wrangler/

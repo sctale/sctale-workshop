@@ -16,13 +16,15 @@
 - [x] `deploy.sh` 增加 Cloudflare Pages 发布步骤（从 `../ai_key.env` 读取凭据到进程环境变量，不打印；`wrangler pages deploy` 暂存目录上传；失败仅告警不阻断备用入口）
 - [x] `verify.py` 默认验证 Cloudflare 主入口（index.html 动态壳/与本地一致、site-data.js 与本地一致）+ jsDelivr 3 节点备用；`VERIFY_OK` 输出 PRIMARY
 - [x] 更新 `README.md` 与用户级 `SKILL.md` 主入口/流程/验收说明（Cloudflare 主入口，jsDelivr 备用，GitHub Pages 备份）
-- [ ] 语法检查 `bash -n deploy.sh`、`python -m py_compile verify.py`
-- [ ] 运行 `bash deploy.sh` 验证自动部署 Cloudflare + jsDelivr purge + 新快照 tag，工作区提交推送
-- [ ] 运行 `verify.py` 输出 `VERIFY_OK`，并确认仓库中不含 `ai_key.env` 与暂存目录
+- [x] 语法检查 `bash -n deploy.sh`、`python -m py_compile verify.py`
+- [x] 运行 `bash deploy.sh` 验证自动部署 Cloudflare + jsDelivr purge + 新快照 tag（`v2027.01.02-7` / `3ba3bec`），工作区提交推送（后续脚本/文档修正另行提交）
+- [x] 运行 `verify.py` 输出 `VERIFY_OK`，并确认仓库中不含 `ai_key.env` 与暂存目录
+- [x] 清理 wrangler 本地状态：`.wrangler/` 加入 `.gitignore`，Cloudflare 发布改在临时 stage 目录内执行以免污染仓库
+- [x] 备用节点验收细化：Cloudflare 主入口与 jsDelivr `cdn` 严格与本地一致；`fastly`/`testingcf` 仅要求返回含动态壳的 `live.xhtml`（旧 shell 缓存 WARN 不阻塞，仍加载最新数据）
 
 ## 验收标准
 - `https://sctale-workshop.pages.dev/` 返回 200 `text/html`，与本地 `index.html` 一致，含动态壳标记，普通刷新即最新内容。
-- `https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@main/live.xhtml` 及 fastly/testingcf 备用正常。
+- `https://cdn.jsdelivr.net/gh/sctale/sctale-workshop@main/live.xhtml` 与本地一致；fastly/testingcf 备用返回含动态壳的入口（旧 shell 缓存只 WARN）。
 - `verify.py` 输出 `VERIFY_OK`，包含 PRIMARY Cloudflare 与 MIRROR 备用。
 - 发布脚本无凭据泄露，凭据文件未入库。
 
